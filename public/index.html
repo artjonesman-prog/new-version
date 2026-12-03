@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Warroom</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f6bff'/%3E%3Cpath d='M8 10l3 12 5-9 5 9 3-12' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <aside id="sidebar">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" rx="8" fill="currentColor"/>
+        <path d="M8 10l3 12 5-9 5 9 3-12" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>The Warroom</span>
+    </div>
+    <div class="nav-label">Departments</div>
+    <nav id="departments" aria-label="Departments"></nav>
+    <div id="pins-block" hidden>
+      <div class="nav-label">Pinned</div>
+      <nav id="pins" aria-label="Pinned items"></nav>
+    </div>
+  </aside>
+
+  <main id="main">
+   <section id="dept-view">
+    <header id="topbar">
+      <div class="title-block">
+        <h1 id="dept-title"></h1>
+        <p id="dept-sub" class="sub"></p>
+      </div>
+      <div class="toolbar">
+        <label class="search">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M14 14l4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <input id="search" type="search" placeholder="Search items by title" aria-label="Search items by title" autocomplete="off">
+        </label>
+        <button id="add-btn" class="btn primary" type="button">
+          <span aria-hidden="true">+</span> New item
+        </button>
+      </div>
+    </header>
+    <p id="error" class="banner error" hidden></p>
+    <div id="resume-bar" class="resume-bar" hidden></div>
+    <div id="board" class="board"></div>
+   </section>
+   <section id="item-view" hidden></section>
+  </main>
+
+  <dialog id="add-dialog" class="modal">
+    <form id="add-form" method="dialog">
+      <header class="modal-head">
+        <h2>New item</h2>
+        <button type="button" class="icon-btn" id="add-x" aria-label="Close">×</button>
+      </header>
+      <div class="modal-body">
+        <label class="field">
+          <span>Title</span>
+          <input name="title" required maxlength="200" placeholder="What are you tracking?">
+        </label>
+        <div class="grid-3">
+          <label class="field"><span>Stage</span><select name="stage"></select></label>
+          <label class="field"><span>Priority</span>
+            <select name="priority">
+              <option value="0">None</option>
+              <option value="1">Low</option>
+              <option value="2">Medium</option>
+              <option value="3">High</option>
+            </select>
+          </label>
+          <label class="field"><span>Due date</span><input name="due_date" type="date"></label>
+        </div>
+        <div class="field">
+          <span>Details</span>
+          <div id="field-rows" class="field-rows"></div>
+          <button type="button" id="add-field" class="btn ghost small">+ Add detail</button>
+        </div>
+        <p id="add-error" class="banner error" hidden></p>
+      </div>
+      <footer class="modal-foot">
+        <button type="button" class="btn" id="add-cancel">Cancel</button>
+        <button type="submit" class="btn primary">Create item</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <script src="/app.js"></script>
+</body>
+</html>

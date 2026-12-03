@@ -1,0 +1,8 @@
+name = "life-crm"
+pages_build_output_dir = "public"
+compatibility_date = "2025-01-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "lifecrm"
+database_id = "0a1f0e52-183b-4d2e-9651-ec091986f6cb"
